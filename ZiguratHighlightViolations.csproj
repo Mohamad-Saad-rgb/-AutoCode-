@@ -1,0 +1,53 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<OutputType>Library</OutputType>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+
+		<!-- Disable automatic inclusion to avoid duplicate items -->
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<EnableDefaultPageItems>false</EnableDefaultPageItems>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<NoWarn>1701;1702;VSVB</NoWarn>
+	</PropertyGroup>
+
+	<!-- Revit 2026 References -->
+	<ItemGroup>
+		<Reference Include="RevitAPI">
+			<HintPath>C:\Program Files\Autodesk\Revit 2026\RevitAPI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="RevitAPIUI">
+			<HintPath>C:\Program Files\Autodesk\Revit 2026\RevitAPIUI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<!-- WPF XAML Files -->
+	<ItemGroup>
+		<Page Include="RuleSelectionWindow.xaml" />
+		<Page Include="ViolationResultsWindow.xaml" />
+	</ItemGroup>
+
+	<!-- Code Files -->
+	<ItemGroup>
+		<Compile Include="RuleSelectionWindow.xaml.cs">
+			<DependentUpon>RuleSelectionWindow.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="ViolationResultsWindow.xaml.cs">
+			<DependentUpon>ViolationResultsWindow.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="HighlightViolations.cs" />
+		<Compile Include="ViolationRecord.cs" />
+		<Compile Include="Properties\AssemblyInfo.cs" />
+	</ItemGroup>
+
+	<!-- Microsoft.VisualBasic (optional, resolves conflicts) -->
+	<ItemGroup>
+		<Reference Include="Microsoft.VisualBasic" />
+	</ItemGroup>
+
+</Project>
